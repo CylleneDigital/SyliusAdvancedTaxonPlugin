@@ -43,7 +43,7 @@ final class MenuRuntime implements RuntimeExtensionInterface
             }
         }
 
-        if ($roots === [] || $firstLevel === null) {
+        if ($firstLevel === null) {
             return;
         }
 

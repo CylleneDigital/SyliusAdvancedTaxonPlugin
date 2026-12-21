@@ -7,7 +7,7 @@ bin/console cache:clear
 bin/console sylius:debug:twig-hooks sylius_admin.taxon.update.content.sections.form --all
 ```
 
-The second command (Sylius 2.3; on 2.1 and 2.2, `bin/console debug:config sylius_twig_hooks`) must
+The second command (Sylius 2.3; on 2.2, `bin/console debug:config sylius_twig_hooks`) must
 list the `taxon_tab_*` hookables and the Sylius `general`, `translations` and `images` as disabled
 (`…sections.side_navigation` lists the tab buttons).
 
@@ -73,7 +73,7 @@ doctrine_migrations:
 platform is MySQL (`Sylius\Bundle\CoreBundle\Doctrine\Migrations\AbstractMigration::isMySql()`).
 With DBAL 4, `MariaDBPlatform` no longer extends `MySQLPlatform`: every Sylius migration is skipped
 and recorded as executed, and only the plugin migration creates its tables. Sylius 2.3.1 recognizes
-MariaDB again; Sylius 2.1 and 2.2 run on DBAL 3 and are not affected.
+MariaDB again; Sylius 2.2 runs on DBAL 3 and is not affected.
 
 **Fix.** Upgrade to Sylius 2.3.1 or later. On Sylius 2.3.0, declare a **MySQL** server version in
 the connection URL instead, and create the database in `utf8mb4_unicode_ci` (the collation of the

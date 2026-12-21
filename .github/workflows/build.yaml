@@ -38,14 +38,11 @@ jobs:
             matrix:
                 php: ["8.3", "8.4", "8.5"]
                 symfony: ["^7.4", "^8.0"]
-                sylius: ["~2.1.0", "~2.2.0", "~2.3.0"]
+                sylius: ["~2.2.0", "~2.3.0"]
                 database: ["mysql:8.4"]
                 node: ["22.x"]
                 # Sylius supports Symfony 8 from 2.3 only; Symfony 8 needs PHP 8.4.
                 exclude:
-                    -
-                        sylius: "~2.1.0"
-                        symfony: "^8.0"
                     -
                         sylius: "~2.2.0"
                         symfony: "^8.0"
@@ -106,25 +103,19 @@ jobs:
             -
                 uses: actions/checkout@v7
 
-            # Sylius 2.1 / 2.2 declare their Behat steps in annotations, which Behat 4 no longer reads;
-            # Composer would still pick Behat 4 for them.
+            # Sylius 2.2 declares its Behat steps in annotations, which Behat 4 no longer reads;
+            # Composer would still pick Behat 4 for it.
             -
                 name: Keep Behat 3 before Sylius 2.3
                 if: matrix.sylius != '~2.3.0'
                 run: composer require --dev --no-update --no-interaction "behat/behat:^3.22" "friends-of-behat/mink-extension:^2.7"
 
-            # Sylius 2.1 mappings fail ORM 3.7 validation (ShipmentUnit#shipment vs Shipment#units).
+            # API Platform 5.1 aliases an interface that the Sylius IRI converters do not implement:
+            # the container is invalid until a Sylius release includes Sylius/Sylius#19440.
             -
-                name: Keep Doctrine ORM below 3.7 before Sylius 2.3
-                if: matrix.sylius != '~2.3.0'
-                run: composer require --no-update --no-interaction "doctrine/orm:^2.20 || >=3.6 <3.7"
-
-            # Sylius 2.1 no longer receives security fixes, and Composer refuses to resolve versions
-            # affected by an advisory. The job checks compatibility; it does not run a shop.
-            -
-                name: Allow insecure versions on Sylius 2.1
-                if: matrix.sylius == '~2.1.0'
-                run: composer config audit.block-insecure false
+                name: Keep API Platform below 5.1 on Sylius 2.3
+                if: matrix.sylius == '~2.3.0'
+                run: composer require --no-update --no-interaction "api-platform/metadata:^4.3 || ~5.0.0" "api-platform/symfony:^4.3.17 || ~5.0.0"
 
             -
                 name: Build Sylius Test Application

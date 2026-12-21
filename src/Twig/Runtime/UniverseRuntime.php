@@ -39,14 +39,16 @@ final class UniverseRuntime implements RuntimeExtensionInterface
         $color = $taxon instanceof AdvancedTaxonInterface ? $taxon->getColor() : null;
         $hasColor = is_string($color) && $color !== '';
 
+        $useTaxonColorBackground = $taxon instanceof AdvancedTaxonInterface && $taxon->isUniverseBackgroundUseTaxonColor();
+        $titleBackgroundEnabled = $taxon instanceof AdvancedTaxonInterface && $taxon->isUniverseTitleBackgroundEnabled();
         $universePageTitle = $taxon instanceof AdvancedTaxonInterface ? $taxon->getUniversePageTitle() : null;
         $universePageDescription = $taxon instanceof AdvancedTaxonInterface ? $taxon->getUniversePageDescription() : null;
         $universeFeaturedTitle = $taxon instanceof AdvancedTaxonInterface ? $taxon->getUniverseFeaturedProductsTitle() : null;
         $universeFeaturedDescription = $taxon instanceof AdvancedTaxonInterface ? $taxon->getUniverseFeaturedProductsDescription() : null;
 
         return [
-            'useTaxonColorBackground' => $hasColor && $taxon instanceof AdvancedTaxonInterface && $taxon->isUniverseBackgroundUseTaxonColor(),
-            'titleBackgroundEnabled' => $hasColor && $taxon instanceof AdvancedTaxonInterface && $taxon->isUniverseTitleBackgroundEnabled(),
+            'useTaxonColorBackground' => $hasColor && $useTaxonColorBackground,
+            'titleBackgroundEnabled' => $hasColor && $titleBackgroundEnabled,
             'universeButtonColor' => $hasColor ? $color : '#0d6efd',
             'universeAccentColor' => $hasColor ? $color : '#ffffff',
             'universePageTitle' => (is_string($universePageTitle) && $universePageTitle !== '') ? $universePageTitle : (string) $taxon->getName(),

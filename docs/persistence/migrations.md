@@ -81,7 +81,7 @@ The Sylius core migrations extend `Sylius\Bundle\CoreBundle\Doctrine\Migrations\
 In Sylius 2.3.0 it skips them unless the platform is `MySQLPlatform`, which the MariaDB platform no
 longer extends with DBAL 4: the Sylius migrations are marked as executed but skipped, and the
 symptom is a schema holding only the `cyllene_advanced_taxon_*` tables. Sylius 2.3.1 recognizes
-MariaDB again; Sylius 2.1 and 2.2 run on DBAL 3.
+MariaDB again; Sylius 2.2 runs on DBAL 3.
 
 On Sylius 2.3.0, declare a MySQL server version instead and create the database in
 `utf8mb4_unicode_ci` ([troubleshooting](../integration/troubleshooting.md#the-database-only-holds-the-cyllene_advanced_taxon_-tables)):

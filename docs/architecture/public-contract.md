@@ -277,10 +277,12 @@ promises nothing, only this page says what is stable.
 
 | Line | What is covered |
 |------|-----------------|
-| Sylius | 2.1, 2.2 and 2.3 (CI) |
+| Sylius | 2.2 and 2.3 (CI) |
 | Symfony | 7.4 and 8.x (8.x with PHP 8.4+ and Sylius 2.3 in CI) |
 | PHP | 8.3+ (CI: 8.3, 8.4, 8.5) |
 | Databases (CI) | MySQL 8.0 and 8.4, MariaDB 10.11 and 11.4, PostgreSQL 15, 16 and 17 |
 
-Support for a Sylius, Symfony or PHP version ends when it leaves the CI matrix. Report security
+Support for a Sylius, Symfony or PHP version ends when it leaves the CI matrix, in a minor release:
+for Sylius, once the version no longer receives security fixes
+([0034](../adr/0034-sylius-version-dropped-with-its-security-fixes.md)). Report security
 flaws privately: [SECURITY.md](../../SECURITY.md).

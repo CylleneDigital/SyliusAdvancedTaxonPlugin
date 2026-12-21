@@ -8,7 +8,7 @@ a non-Flex installation, except step 2.
 | Component | Versions |
 |---|---|
 | PHP | `^8.3` (`^8.4` with Symfony 8) |
-| Sylius | `^2.1` (tested on `2.1`, `2.2` and `2.3`) |
+| Sylius | `^2.2` (tested on `2.2` and `2.3`) |
 | Symfony | `^7.4`, or `^8.0` with Sylius 2.3 |
 | Database | MySQL 8.0 / 8.4, MariaDB 10.11 / 11.4, PostgreSQL 15 to 17 (CI matrix) |
 
@@ -26,7 +26,7 @@ Installed by Composer with the plugin (`composer.json`):
 | `symfony/ux-autocomplete` | `^2.36 \|\| ^3.0` | Featured children and featured products fields of the taxon form |
 | `symfony/ux-icons` | `^2.36 \|\| ^3.0` | `ux_icon()` calls in the templates (see [Assets](assets.md#icons)) |
 | `symfony/messenger` | `^7.4 \|\| ^8.0` | `SynchronizeConditionalTaxon` message, dispatched on `sylius.command_bus` |
-| `sylius/twig-hooks` | `^0.8 \|\| ^0.9 \|\| ^0.12 \|\| ^0.14` | Every admin and shop customization; the version follows Sylius (0.8 with 2.1, 0.9 with 2.2, 0.12 or 0.14 with 2.3) |
+| `sylius/twig-hooks` | `^0.9 \|\| ^0.12 \|\| ^0.14` | Every admin and shop customization; the version follows Sylius (0.9 with 2.2, 0.12 or 0.14 with 2.3) |
 | `doctrine/doctrine-migrations-bundle` | `^3.7` | The plugin migration |
 
 They all come with Sylius already: the plugin declares them because it uses them directly. On the

@@ -648,12 +648,12 @@ final class FacetProductQueryBuilderTest extends KernelTestCase
 
         /** @var ProductRepositoryInterface<ProductInterface> $productRepository */
         $productRepository = self::getContainer()->get('sylius.repository.product');
-        Assert::notNull($this->currentChannel);
-        Assert::isInstanceOf($this->currentChannel, CoreChannelInterface::class);
+        $channel = $this->currentChannel;
+        Assert::isInstanceOf($channel, CoreChannelInterface::class);
 
         $listQueryBuilder = new ShopProductListQueryBuilder($productRepository, $this->queryBuilder());
 
-        return $listQueryBuilder->createListQueryBuilder($this->currentChannel, $taxon, 'en_US', $sorting, $includeAllDescendants, $filters);
+        return $listQueryBuilder->createListQueryBuilder($channel, $taxon, 'en_US', $sorting, $includeAllDescendants, $filters);
     }
 
     /**

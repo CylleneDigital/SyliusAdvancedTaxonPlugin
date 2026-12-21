@@ -17,9 +17,9 @@ tables) lives in plugin-owned `cyllene_advanced_taxon_*` tables.
 | Component | Version (`composer.json`) |
 |-----------|---------|
 | PHP | `^8.3` (`ext-gd` required) |
-| Sylius | `^2.1` (CI: `~2.1.0`, `~2.2.0`, `~2.3.0`) |
+| Sylius | `^2.2` (CI: `~2.2.0`, `~2.3.0`) |
 | Symfony | `^7.4 \|\| ^8.0` (8 needs PHP 8.4, CI runs it with Sylius 2.3) |
-| `sylius/twig-hooks` | `^0.8 \|\| ^0.9 \|\| ^0.12 \|\| ^0.14` (the one of the Sylius version) |
+| `sylius/twig-hooks` | `^0.9 \|\| ^0.12 \|\| ^0.14` (the one of the Sylius version) |
 | `liip/imagine-bundle` | `^2.15` |
 | `symfony/ux-autocomplete`, `symfony/ux-icons` | `^2.36 \|\| ^3.0` |
 | `symfony/messenger` | `^7.4 \|\| ^8.0` |

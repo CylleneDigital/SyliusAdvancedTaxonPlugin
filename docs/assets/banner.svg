@@ -13,7 +13,7 @@
     <text x="40" y="118" font-size="38" font-weight="500" fill="#f5f8ff">Advanced Taxon</text>
     <rect x="40" y="132" width="64" height="5" rx="2.5" fill="#60a5fa"/>
     <text x="40" y="172" font-size="14" fill="#b0bccf">Every taxon, enriched: pages, menus, filters</text>
-    <text x="40" y="224" font-size="12" fill="#7684a0" font-family="ui-monospace, Menlo, Consolas, monospace">MIT · PHP 8.3+ · Sylius 2.1+ · Admin &amp; Shop</text>
+    <text x="40" y="224" font-size="12" fill="#7684a0" font-family="ui-monospace, Menlo, Consolas, monospace">MIT · PHP 8.3+ · Sylius 2.2+ · Admin &amp; Shop</text>
 
     <circle cx="506" cy="136" r="48" fill="none" stroke="#60a5fa" stroke-opacity="0.08" stroke-width="1"/>
     <circle cx="506" cy="136" r="36" fill="none" stroke="#60a5fa" stroke-opacity="0.14" stroke-width="1"/>

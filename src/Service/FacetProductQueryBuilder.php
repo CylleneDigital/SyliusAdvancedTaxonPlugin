@@ -781,7 +781,7 @@ final readonly class FacetProductQueryBuilder
      */
     private function groupFacetRows(array $rows, array $selectedValuesByCode): array
     {
-        /** @var array<string, array{code: string, label: string, values: array<int, array{value: string, label: string, count: int, active: bool}>}> $grouped */
+        /** @var array<string, array{code: string, label: string, values: array<int|string, array{value: string, label: string, count: int, active: bool}>}> $grouped */
         $grouped = [];
 
         foreach ($rows as $row) {
@@ -815,11 +815,15 @@ final readonly class FacetProductQueryBuilder
             ];
         }
 
-        foreach ($grouped as &$group) {
-            usort($group['values'], static fn (array $left, array $right): int => strnatcasecmp($left['label'], $right['label']));
+        $sorted = [];
+        foreach ($grouped as $code => $group) {
+            $values = $group['values'];
+            usort($values, static fn (array $left, array $right): int => strnatcasecmp($left['label'], $right['label']));
+
+            $sorted[$code] = ['code' => $group['code'], 'label' => $group['label'], 'values' => $values];
         }
 
-        return $grouped;
+        return $sorted;
     }
 
     /**
