@@ -8,7 +8,7 @@
         <input type="hidden" name="_method" value="{{ hookable_metadata.configuration.method }}" />
     {% endif %}
     {{ form_errors(form) }}
-    {# Rendered explicitly as in the Sylius 2.1 template: with render_rest off, nothing else guarantees it. #}
+    {# Rendered explicitly: with render_rest off, nothing else guarantees it. #}
     {{ form_widget(form._token) }}
 
     <div class="tab-content" data-controller="at-admin-taxon-form-errors">

@@ -19,3 +19,10 @@ with the exact steps to carry out.
   `@SyliusAdmin/taxon/sections/tree.html.twig` has to move its override to that template; the rows,
   the actions and the Stimulus controller are unchanged. Nothing else changes: no migration, no
   asset to rebuild, no configuration to add.
+
+## 1.2.0
+
+- Sylius 2.1 is no longer supported: it does not receive security fixes any more. The plugin requires
+  Sylius 2.2 or later. A shop on Sylius 2.1 stays on the 1.1 releases until it upgrades Sylius, by
+  following the Sylius upgrade guide. Nothing else changes: no migration, no asset to rebuild, no
+  configuration to change.

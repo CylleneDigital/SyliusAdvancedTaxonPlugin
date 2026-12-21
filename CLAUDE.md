@@ -8,7 +8,9 @@ Guide for coding agents working on this repository. It complements, without repe
 
 This file only holds what reading the code will not tell you.
 
-The plugin targets Sylius 2.1, 2.2 and 2.3, Symfony 7.4 and 8 (8 with Sylius 2.3 only), PHP 8.3+.
+The plugin targets Sylius 2.2 and 2.3, Symfony 7.4 and 8 (8 with Sylius 2.3 only), PHP 8.3+. A Sylius
+version that no longer receives security fixes is dropped in a minor release
+([0034](docs/adr/0034-sylius-version-dropped-with-its-security-fixes.md)).
 
 ## Where things live
 
@@ -113,31 +115,29 @@ The QA commands are in [`CONTRIBUTING.md`](CONTRIBUTING.md). What it does not sa
 
 - **Sylius 2.3.0 on MariaDB with DBAL 4** marks its core migrations as executed but skips them
   (`AbstractMigration::isMySql()`, fixed in 2.3.1 by Sylius#19272): the symptom is a schema holding
-  only the `cyllene_advanced_taxon_*` tables. Sylius 2.1 and 2.2 stay on DBAL 3. The CI resolves
+  only the `cyllene_advanced_taxon_*` tables. Sylius 2.2 stays on DBAL 3. The CI resolves
   2.3.1 or later and runs the migrations on MariaDB, declared as such (`serverVersion=11.4.0-MariaDB`).
-- **Sylius 2.1 mappings fail `doctrine/orm` 3.7 validation** (`ShipmentUnit#shipment`): CI caps the
-  ORM below 3.7 before Sylius 2.3, the plugin's own constraint stays open
-  ([0032](docs/adr/0032-no-dependency-cap-for-an-upstream-bug.md)).
 - **API Platform 5.1 invalidates the Sylius 2.3 container** (`lint:container`, alias of
-  `UriVariablesFromIriInterface`): CI keeps it below 5.1 on Sylius 2.3 only. Drop that step once a
-  Sylius release includes Sylius#19440.
-- **Behat**: the Sylius suites are not imported (2.1 / 2.2 ship them in YAML, 2.3 in PHP); the plugin
+  `UriVariablesFromIriInterface`): CI keeps it below 5.1 on Sylius 2.3 only, the plugin's own
+  requirements stay open ([0032](docs/adr/0032-no-dependency-cap-for-an-upstream-bug.md)). Drop that
+  step once a Sylius release includes Sylius#19440.
+- **Behat**: the Sylius suites are not imported (2.2 ships them in YAML, 2.3 in PHP); the plugin
   suites only use the Sylius contexts, which are services. The plugin contexts use PHP attributes (`#[Given]`, `#[AfterScenario]`):
-  Behat 4, the one Symfony 8 needs, no longer reads annotations; the CI keeps Behat 3 before Sylius 2.3,
+  Behat 4, the one Symfony 8 needs, no longer reads annotations; the CI keeps Behat 3 on Sylius 2.2,
   whose contexts are annotated. The Behat dependencies are the maintained
   ones (`behat/mink`, `behat/mink-browserkit-driver` 2.x): the abandoned `friends-of-behat` forks
   emit PHP 8.5 deprecations that Behat turns into failures.
 - **`tests/TestApplication/package.json` raises `@symfony/stimulus-bridge` to `^4.0.2`**: the test
-  application's `preinstall` merges it into its own `package.json`. The 3.x loader requires
-  `webpack/lib/dependencies/LoaderDependency`, gone since webpack 5.112, and the Sylius 2.1 front
-  build fails on it (`yarn install` runs without a lockfile).
+  application's `preinstall` merges it into its own `package.json`. The 3.x loader, which
+  Sylius 2.2 still requires, needs `webpack/lib/dependencies/LoaderDependency`, gone since webpack
+  5.112 (`yarn install` runs without a lockfile).
 - **The test application lists the products of the child taxons natively**
   (`sylius_shop.product_grid.include_all_descendants: true`): the plugin option doing the same is
   covered by the integration tests of the grid query, not by Behat.
 - **A browser scenario saves in another process**: a context refreshes an entity before asserting
   on it, or it reads the stale one from the identity map.
 - **The taxon form template renders `form._token` itself** (`form_with_tabs.html.twig`): with
-  `render_rest` off, nothing else does on Sylius 2.1.
+  `render_rest` off, nothing else guarantees it.
 - `sylius:debug:twig-hooks` exists from `sylius/twig-hooks` 0.12, Sylius 2.3 only.
 - `sylius_test_html_attribute()` attributes (`data-test-*`) are what the Behat pages target: keep
   them when reworking a shop template.

@@ -17,7 +17,7 @@ bin/console sylius:debug:twig-hooks sylius_shop.product.index.content.body.sideb
 bin/console sylius:debug:twig-hooks sylius_shop.product.index.content.body.main --all --config
 ```
 
-`--all` also lists disabled hookables. On Sylius 2.1 and 2.2, read the merged configuration instead:
+`--all` also lists disabled hookables. On Sylius 2.2, read the merged configuration instead:
 `bin/console debug:config sylius_twig_hooks`.
 
 ## Vocabulary

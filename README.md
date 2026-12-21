@@ -39,7 +39,7 @@ The complete list: [features](https://github.com/CylleneDigital/SyliusAdvancedTa
 | Component | Versions |
 |---|---|
 | PHP | `^8.3` (Symfony 8: `^8.4`) |
-| Sylius | `2.1`, `2.2`, `2.3` |
+| Sylius | `2.2`, `2.3` |
 | Symfony | `^7.4`, or `^8.0` with Sylius 2.3 |
 | Extensions and bundles | `ext-gd`, LiipImagineBundle, Symfony UX Autocomplete and UX Icons, Symfony Messenger, Sylius Twig Hooks |
 
@@ -144,10 +144,10 @@ full list and the support policy:
 **Tested** by 198 PHPUnit tests (units; integration tests on a real database for every condition
 type and operator, the facets, the grid pagination and the synchronization; functional tests of the
 back office) and 48 Behat scenarios, 6 of them in headless Chrome (icon picker, media rows,
-conditions preview, save and refusal, mobile menu). Both suites pass on Sylius 2.1, 2.2 and 2.3; the PHPUnit suite
+conditions preview, save and refusal, mobile menu). Both suites pass on Sylius 2.2 and 2.3; the PHPUnit suite
 also on PostgreSQL 17.
 
-The continuous integration matrix covers Sylius 2.1, 2.2 and 2.3, PHP 8.3, 8.4 and 8.5, Symfony 7.4
+The continuous integration matrix covers Sylius 2.2 and 2.3, PHP 8.3, 8.4 and 8.5, Symfony 7.4
 and 8, on MySQL 8.0 and 8.4, MariaDB 10.11 and 11.4, and PostgreSQL 15 to 17, every Behat scenario
 included.
 
