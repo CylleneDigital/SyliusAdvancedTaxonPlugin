@@ -210,8 +210,8 @@ column again: declare MariaDB as such, or run the check on MySQL or PostgreSQL. 
 lint only run on the primary job (Sylius 2.3, PHP 8.4, Symfony 7.4, MySQL 8.4), which also measures
 the code coverage. Before Sylius 2.3, the CI keeps `doctrine/orm` below 3.7 (Sylius 2.1 mappings fail
 its validation) and Behat on 3 (Sylius 2.1 and 2.2 declare their steps in annotations, which Behat 4
-no longer reads). Behat
-prerequisites: [Behat](#behat).
+no longer reads). On Sylius 2.3, it keeps API Platform below 5.1, until a Sylius release includes
+[Sylius#19440](https://github.com/Sylius/Sylius/pull/19440). Behat prerequisites: [Behat](#behat).
 
 Make targets: `make phpunit`, `make test-unit`, `make test-integration`, `make test-functional`, `make behat`,
 `make behat-docker`, `make docker-up`, `make docker-down`, `make test-app-init`,

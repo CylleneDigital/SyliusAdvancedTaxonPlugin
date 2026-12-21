@@ -118,6 +118,9 @@ The QA commands are in [`CONTRIBUTING.md`](CONTRIBUTING.md). What it does not sa
 - **Sylius 2.1 mappings fail `doctrine/orm` 3.7 validation** (`ShipmentUnit#shipment`): CI caps the
   ORM below 3.7 before Sylius 2.3, the plugin's own constraint stays open
   ([0032](docs/adr/0032-no-dependency-cap-for-an-upstream-bug.md)).
+- **API Platform 5.1 invalidates the Sylius 2.3 container** (`lint:container`, alias of
+  `UriVariablesFromIriInterface`): CI keeps it below 5.1 on Sylius 2.3 only. Drop that step once a
+  Sylius release includes Sylius#19440.
 - **Behat**: the Sylius suites are not imported (2.1 / 2.2 ship them in YAML, 2.3 in PHP); the plugin
   suites only use the Sylius contexts, which are services. The plugin contexts use PHP attributes (`#[Given]`, `#[AfterScenario]`):
   Behat 4, the one Symfony 8 needs, no longer reads annotations; the CI keeps Behat 3 before Sylius 2.3,
